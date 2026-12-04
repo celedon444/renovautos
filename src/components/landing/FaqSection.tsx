@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { ChevronDown, HelpCircle } from "lucide-react";
-import WhatsAppIcon from "@/components/ui/WhatsAppIcon";
 
 interface FAQItem {
   question: string;
@@ -112,25 +111,6 @@ export default function FaqSection() {
               </div>
             );
           })}
-        </div>
-
-        {/* CTA si tienen otra pregunta */}
-        <div className="rounded-2xl border border-slate-200 bg-[#f8fafc] p-5 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
-          <div>
-            <h3 className="text-sm font-bold text-slate-900">¿Tienes otra consulta sobre tu vehículo?</h3>
-            <p className="text-xs text-slate-600 mt-0.5">
-              Kilmer responde directamente tus preguntas por WhatsApp en horario de taller.
-            </p>
-          </div>
-          <a
-            href="https://wa.me/573025449422?text=Hola%20Renovautos,%20tengo%20una%20pregunta%20sobre%20mi%20auto"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-2 rounded-xl bg-[#25D366] px-5 py-2.5 text-xs font-bold text-white shadow-md shadow-[#25D366]/25 hover:bg-[#20ba5a] transition-all shrink-0 active:scale-95"
-          >
-            <WhatsAppIcon className="h-4 w-4 fill-white" />
-            <span>Preguntar al WhatsApp</span>
-          </a>
         </div>
       </div>
     </section>

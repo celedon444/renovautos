@@ -75,7 +75,7 @@ export default function HeroCarousel() {
       onMouseLeave={() => setIsPaused(false)}
     >
       {/* Marco contenedor del Carrusel: Ampliado y Simétrico */}
-      <div className="relative overflow-hidden rounded-3xl border border-surface-border shadow-2xl bg-surface-elevated h-[500px] sm:h-[560px] lg:h-[620px] xl:h-[640px] w-full">
+      <div className="relative overflow-hidden rounded-3xl border border-surface-border shadow-2xl bg-surface-elevated h-[400px] sm:h-[448px] lg:h-[496px] xl:h-[512px] w-full">
         <div className="relative h-full w-full">
           {SLIDES.map((slide, idx) => (
             <div

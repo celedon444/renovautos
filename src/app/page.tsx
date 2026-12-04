@@ -19,6 +19,7 @@ import {
   Gauge,
   Award,
   Star,
+  MapPin,
 } from "lucide-react";
 
 export const metadata = {
@@ -114,7 +115,7 @@ export default function LandingPage() {
 
       {/* ── Hero Section: Fondo Claro Suave, Equilibrado y Elegante ── */}
       <section id="inicio" className="relative overflow-hidden pt-8 lg:pt-12 pb-20 px-4 sm:px-8 lg:px-12 border-b border-slate-200/80 bg-gradient-to-b from-[#f8fafd] to-[#f4f6fa]">
-        <div className="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center relative z-10">
+        <div className="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start relative z-10">
           {/* Izquierda: Texto, CTAs y Buscador */}
           <div className="lg:col-span-6 space-y-6">
             <div className="space-y-4">
@@ -170,7 +171,7 @@ export default function LandingPage() {
           </div>
 
           {/* Derecha: Carrusel Fotográfico Interactivo Simétrico */}
-          <div className="lg:col-span-6 w-full flex items-center justify-center">
+          <div className="lg:col-span-6 w-full flex items-start justify-center">
             <HeroCarousel />
           </div>
         </div>
@@ -454,6 +455,10 @@ export default function LandingPage() {
                 <div className="flex items-center justify-start gap-2">
                   <Clock suppressHydrationWarning className="h-3.5 w-3.5 text-slate-300 shrink-0" />
                   <span>Lun – Dom: 8:00 AM – 6:00 PM</span>
+                </div>
+                <div className="flex items-center justify-start gap-2">
+                  <MapPin suppressHydrationWarning className="h-3.5 w-3.5 text-brand-400 shrink-0" />
+                  <span>Calle 156 #7-15, Santa Marta</span>
                 </div>
               </div>
               <div className="flex items-center justify-start gap-2.5 pt-1">
