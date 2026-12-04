@@ -140,11 +140,7 @@ export async function getVehicleHistory(plate: string) {
             where: { type: "PART" },
             select: { description: true, quantity: true, unitPrice: true, brand: true },
           },
-          photos: {
-            take: 4,
-            select: { id: true, url: true, caption: true, stage: true },
-          },
-          _count: { select: { items: true, photos: true } },
+          _count: { select: { items: true } },
         },
       },
     },

@@ -224,7 +224,7 @@ export default function AgendarCitaPage() {
                     name="customerPhone"
                     type="tel"
                     required
-                    placeholder="Ej: 300 123 4567 (para enviarte fotos y avances)"
+                    placeholder="Ej: 300 123 4567 (para confirmar tu cita por WhatsApp)"
                     className="w-full rounded-2xl border border-surface-border bg-surface pl-10 pr-4 py-3 text-xs sm:text-sm text-white placeholder:text-steel-600 focus:border-brand-500 focus:outline-none transition-colors"
                   />
                 </div>

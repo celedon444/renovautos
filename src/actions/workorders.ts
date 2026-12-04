@@ -5,10 +5,7 @@ import { revalidatePath } from "next/cache";
 import { auth } from "@/lib/auth";
 import { generatePublicToken } from "@/lib/tokens";
 import { z } from "zod";
-import type {
-  WorkOrderStatus,
-  PhotoStage,
-} from "@prisma/client";
+import type { WorkOrderStatus } from "@prisma/client";
 
 // ─────────────────────────────────────────────
 // CREAR ORDEN DE TRABAJO
@@ -218,34 +215,6 @@ async function recalcOrderTotals(workOrderId: string) {
 }
 
 // ─────────────────────────────────────────────
-// FOTOS DE LA ORDEN
-// ─────────────────────────────────────────────
-export async function saveOrderPhotoAction(
-  workOrderId: string,
-  url: string,
-  publicId: string,
-  stage: PhotoStage,
-  caption?: string
-) {
-  const session = await auth();
-  if (!session) throw new Error("No autorizado");
-
-  await prisma.orderPhoto.create({
-    data: { workOrderId, url, publicId, stage, caption: caption ?? null },
-  });
-
-  revalidatePath(`/admin/ordenes/${workOrderId}`);
-}
-
-export async function deleteOrderPhotoAction(photoId: string, workOrderId: string) {
-  const session = await auth();
-  if (!session) throw new Error("No autorizado");
-
-  await prisma.orderPhoto.delete({ where: { id: photoId } });
-  revalidatePath(`/admin/ordenes/${workOrderId}`);
-}
-
-// ─────────────────────────────────────────────
 // REGISTRAR PAGO
 // ─────────────────────────────────────────────
 const paymentSchema = z.object({
@@ -308,59 +277,7 @@ export async function getWorkOrderDetail(id: string) {
     include: {
       vehicle: { include: { customer: true } },
       items: { orderBy: { createdAt: "asc" } },
-      photos: { orderBy: { createdAt: "asc" } },
       payments: { orderBy: { createdAt: "asc" } },
-    },
-  });
-}
-
-// Para portal público por token
-export async function getWorkOrderByPublicToken(token: string) {
-  return prisma.workOrder.findUnique({
-    where: { publicToken: token },
-    include: {
-      vehicle: {
-        select: {
-          plate: true,
-          brand: true,
-          model: true,
-          year: true,
-          color: true,
-          customer: { select: { name: true, phone: true } },
-        },
-      },
-      items: {
-        select: {
-          id: true,
-          type: true,
-          description: true,
-          quantity: true,
-          unit: true,
-          unitPrice: true,
-          totalPrice: true,
-          brand: true,
-        },
-        orderBy: { createdAt: "asc" },
-      },
-      photos: {
-        select: {
-          id: true,
-          url: true,
-          stage: true,
-          caption: true,
-          createdAt: true,
-        },
-        orderBy: { createdAt: "asc" },
-      },
-      payments: {
-        select: {
-          id: true,
-          amount: true,
-          method: true,
-          createdAt: true,
-        },
-        orderBy: { createdAt: "asc" },
-      },
     },
   });
 }
@@ -393,7 +310,7 @@ export async function getWorkOrders(
             customer: { select: { name: true, phone: true } },
           },
         },
-        _count: { select: { items: true, photos: true } },
+        _count: { select: { items: true } },
       },
     }),
     prisma.workOrder.count({ where }),

@@ -11,7 +11,6 @@ import {
   ArrowLeft,
   Wrench,
   Gauge,
-  Camera,
   ChevronRight,
   ShieldAlert,
 } from "lucide-react";
@@ -207,27 +206,6 @@ export default async function VehicleHistoryPage({ params }: Props) {
                         >
                           {item.description}
                         </span>
-                      ))}
-                    </div>
-                  )}
-
-                  {/* Fotos de Evidencia */}
-                  {order.photos.length > 0 && (
-                    <div className="flex items-center gap-2 pt-1 overflow-x-auto">
-                      {order.photos.map((p) => (
-                        <a
-                          key={p.id}
-                          href={p.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="h-14 w-14 shrink-0 rounded-lg overflow-hidden border border-surface-border relative group"
-                        >
-                          <img
-                            src={p.url}
-                            alt={p.caption ?? "Foto evidencia"}
-                            className="h-full w-full object-cover group-hover:scale-110 transition-transform"
-                          />
-                        </a>
                       ))}
                     </div>
                   )}

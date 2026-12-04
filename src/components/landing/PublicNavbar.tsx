@@ -89,9 +89,6 @@ export default function PublicNavbar() {
             <a href="#servicios" className="hover:text-brand-600 transition-colors">
               Servicios
             </a>
-            <a href="#seguimiento" className="hover:text-brand-600 transition-colors">
-              Seguimiento en vivo
-            </a>
             <a href="#por-que-nosotros" className="hover:text-brand-600 transition-colors">
               Garantía
             </a>
@@ -142,15 +139,6 @@ export default function PublicNavbar() {
                   className="flex items-center justify-between rounded-xl px-3 py-2.5 transition-colors hover:bg-slate-100 hover:text-brand-600"
                 >
                   <span>Servicios Especializados</span>
-                  <ChevronRight suppressHydrationWarning className="h-4 w-4 text-slate-400" />
-                </a>
-
-                <a
-                  href="#seguimiento"
-                  onClick={closeMenu}
-                  className="flex items-center justify-between rounded-xl px-3 py-2.5 transition-colors hover:bg-slate-100 hover:text-brand-600"
-                >
-                  <span>Seguimiento de Vehículo en Vivo</span>
                   <ChevronRight suppressHydrationWarning className="h-4 w-4 text-slate-400" />
                 </a>
 

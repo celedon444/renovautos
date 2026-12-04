@@ -12,7 +12,6 @@ interface Props {
   orderNumber: string;
   status: WorkOrderStatus;
   totalAmount: number;
-  publicToken: string;
 }
 
 export default function WhatsAppUpdateButton({
@@ -22,7 +21,6 @@ export default function WhatsAppUpdateButton({
   orderNumber,
   status,
   totalAmount,
-  publicToken,
 }: Props) {
   const message = buildOrderUpdateMessage({
     customerName,
@@ -30,7 +28,6 @@ export default function WhatsAppUpdateButton({
     orderNumber,
     status,
     totalAmount,
-    publicToken,
   });
 
   const whatsappLink = buildWhatsAppLink(customerPhone, message);
@@ -47,7 +44,7 @@ export default function WhatsAppUpdateButton({
         <div className="text-left">
           <p className="text-sm font-bold leading-tight">Enviar Actualización por WhatsApp</p>
           <p className="text-[11px] font-normal text-green-100">
-            Abre WhatsApp con el link del portal para el cliente
+            Abre WhatsApp para informar el estado o cotización al cliente
           </p>
         </div>
       </div>

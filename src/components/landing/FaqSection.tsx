@@ -18,10 +18,10 @@ const FAQS: FAQItem[] = [
     badge: "Tiempos",
   },
   {
-    question: "¿Cómo funciona el seguimiento en vivo por WhatsApp?",
+    question: "¿Cómo me comunico o solicito información sobre mi vehículo?",
     answer:
-      "Al ingresar tu vehículo a Renovautos, el sistema genera automáticamente una orden de trabajo digital con un código único (ej: TJ-7K9P-2M4X) y te envía el enlace directo a tu WhatsApp. No requieres crear usuarios ni contraseñas. Al abrirlo, ves en qué fase va tu auto y fotos reales de las piezas retiradas y los repuestos nuevos instalados.",
-    badge: "Tecnología",
+      "La atención en Renovautos es 100% directa con el taller. Una vez realizamos el diagnóstico, te contactamos por WhatsApp o llamada para explicarte la falla, enviarte la cotización detallada y avisarte apenas tu vehículo esté listo para entrega.",
+    badge: "Atención",
   },
   {
     question: "¿Debo autorizar la cotización antes de que compren los repuestos?",

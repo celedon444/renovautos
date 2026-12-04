@@ -1,6 +1,5 @@
 import Link from "next/link";
 import Image from "next/image";
-import SearchTokenForm from "@/components/landing/SearchTokenForm";
 import FloatingWhatsApp from "@/components/ui/FloatingWhatsApp";
 import ScrollToTop from "@/components/ui/ScrollToTop";
 import PublicNavbar from "@/components/landing/PublicNavbar";
@@ -18,17 +17,14 @@ import {
   Calendar,
   ChevronRight,
   Gauge,
-  Camera,
   Award,
   Star,
-  BadgeCheck,
-  Heart,
 } from "lucide-react";
 
 export const metadata = {
   title: "Renovautos - Restauración Automotriz",
   description:
-    "Restauración automotriz, mantenimiento preventivo, frenos, suspensión, diagnóstico computarizado y seguimiento en vivo por WhatsApp en Santa Marta, Colombia.",
+    "Restauración automotriz, mantenimiento preventivo, frenos, suspensión y diagnóstico computarizado en Santa Marta, Colombia.",
 };
 
 const SERVICES = [
@@ -88,7 +84,7 @@ const TESTIMONIALS = [
     vehicle: "Renault Duster 2020",
     role: "Cliente Particular · Rodadero",
     avatar: "CM",
-    text: "Lo mejor de Renovautos es que no tienes que estar llamando. Me enviaron el enlace por WhatsApp con fotos del amortiguador dañado y el repuesto nuevo antes de instalarlo. 100% transparente.",
+    text: "Lo mejor de Renovautos es la honestidad y atención directa. Me explicaron el diagnóstico del amortiguador con total claridad y me dieron el presupuesto antes de instalar nada. 100% transparente.",
     rating: 5,
   },
   {
@@ -128,11 +124,11 @@ export default function LandingPage() {
 
               <h1 className="text-3xl sm:text-5xl lg:text-[52px] font-black text-slate-900 tracking-tight leading-[1.1]">
                 Tu auto en manos de quien sabe
-                y te mantiene informado
+                y responde con garantía
               </h1>
 
               <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-xl">
-                Diagnóstico computarizado, repuestos de calidad garantizada y seguimiento fotográfico en tiempo real directamente en tu WhatsApp. Sin secretos, sin sorpresas en la factura.
+                Diagnóstico computarizado, repuestos de calidad garantizada y presupuesto claro antes de iniciar cada trabajo. Sin secretos, sin sorpresas en la factura.
               </p>
             </div>
 
@@ -156,21 +152,6 @@ export default function LandingPage() {
                 <WhatsAppIcon className="h-4 w-4 fill-[#25D366]" />
                 <span>Hablar por WhatsApp</span>
               </a>
-            </div>
-
-            {/* Widget de Rastreo Rápido */}
-            <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm space-y-3">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2 text-xs font-bold text-slate-800">
-                  <span className="flex h-2 w-2 rounded-full bg-brand-600 animate-ping" />
-                  <span>¿Tu auto ya está en el taller?</span>
-                </div>
-                <span className="text-[10px] text-slate-500 bg-slate-100 border border-slate-200 rounded-md px-2 py-0.5">Sin contraseñas</span>
-              </div>
-              <SearchTokenForm />
-              <p className="text-[11px] text-slate-500">
-                Código único recibido por WhatsApp — ej: <span className="text-brand-600 font-mono font-bold">TJ-7K9P-2M4X</span>
-              </p>
             </div>
 
             {/* Mini Métricas */}
@@ -277,136 +258,6 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* ── Portal de Seguimiento en Vivo ── */}
-      <section id="seguimiento" className="py-20 px-4 sm:px-8 lg:px-12 border-b border-slate-200/80 bg-[#f6f8fb]">
-        <div className="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          {/* Texto y Beneficios */}
-          <div className="lg:col-span-6 space-y-6">
-            <span className="rounded-full bg-white border border-slate-200 px-3.5 py-1 text-xs font-bold text-slate-700 uppercase tracking-wider inline-block shadow-2xs">
-              Transparencia Absoluta
-            </span>
-            <h2 className="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight leading-tight">
-              Se acabaron las llamadas: <br />
-              "¿Cómo va mi carro?"
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-              Cuando dejas tu vehículo en Renovautos, recibes un enlace exclusivo a tu WhatsApp para seguir cada etapa desde tu celular — sin contraseñas ni apps:
-            </p>
-
-            <div className="space-y-3 pt-1">
-              {[
-                {
-                  number: "01",
-                  title: "Línea de Tiempo en Tiempo Real",
-                  desc: "Visualiza cuándo tu vehículo es Recibido, está en Diagnóstico, Cotizado, en Reparación o Listo para retirar.",
-                },
-                {
-                  number: "02",
-                  title: "Fotos de Evidencia Fotográfica",
-                  desc: "Ves la pieza desgastada que retiramos y el repuesto nuevo con empaque original antes de montarlo.",
-                },
-                {
-                  number: "03",
-                  title: "Aprobación de Cotización con 1 Toque",
-                  desc: "Desglose transparente de mano de obra y repuestos. No compramos nada sin tu autorización.",
-                },
-              ].map((item, i) => (
-                <div key={i} className="flex items-start gap-3.5 rounded-2xl bg-white border border-slate-200 p-4 shadow-xs hover:border-slate-300 transition-colors">
-                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-slate-100 border border-slate-200 font-mono text-xs font-bold text-slate-800">
-                    {item.number}
-                  </div>
-                  <div>
-                    <h4 className="text-xs font-black text-slate-900">{item.title}</h4>
-                    <p className="text-[11px] text-slate-600 mt-0.5 leading-relaxed">{item.desc}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Maqueta del Portal del Cliente */}
-          <div className="lg:col-span-6">
-            <div className="rounded-3xl border border-slate-200 bg-white p-5 sm:p-6 shadow-xl space-y-4">
-              {/* Encabezado */}
-              <div className="flex items-center justify-between border-b border-slate-100 pb-4">
-                <div className="flex items-center gap-3">
-                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-slate-50 border border-slate-200 p-1">
-                    <Image
-                      src="/brand/renovautos-favicon.png"
-                      alt="Renovautos"
-                      width={44}
-                      height={44}
-                      className="h-full w-full object-contain"
-                    />
-                  </div>
-                  <div>
-                    <div className="flex items-center gap-2 flex-wrap">
-                      <span className="font-mono text-sm font-black text-slate-900">KLR-456</span>
-                      <span className="text-[10px] rounded-full bg-slate-100 border border-slate-200 px-2 py-0.5 font-bold text-slate-700">Toyota Corolla</span>
-                    </div>
-                    <span className="text-[10px] text-slate-500">Orden #OT-1042 · Renovautos</span>
-                  </div>
-                </div>
-                <span className="rounded-full bg-emerald-50 border border-emerald-200 px-3 py-1 text-xs font-bold text-emerald-700 flex items-center gap-1.5">
-                  <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
-                  Listo para Entrega
-                </span>
-              </div>
-
-              {/* Imagen de Evidencia */}
-              <div className="relative h-44 w-full rounded-2xl overflow-hidden border border-slate-200">
-                <Image
-                  src="https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=800&q=80"
-                  alt="Vehículo en proceso de mantenimiento"
-                  fill
-                  sizes="(max-width: 768px) 100vw, 50vw"
-                  className="object-cover"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
-                <div className="absolute bottom-2 left-2 rounded-lg bg-black/80 px-2.5 py-1 text-[10px] font-bold text-white backdrop-blur-md flex items-center gap-1.5">
-                  <Camera suppressHydrationWarning className="h-3 w-3 text-brand-400" />
-                  4 Fotos de Evidencia Subidas
-                </div>
-              </div>
-
-              {/* Timeline de Seguimiento */}
-              <div className="space-y-2 pt-1">
-                <div className="grid grid-cols-5 gap-1.5">
-                  {["Recibido", "Diagnóst.", "Cotizado", "Reparac.", "Listo"].map((step, i) => (
-                    <div key={i} className="space-y-1.5">
-                      <div
-                        className={`h-1.5 w-full rounded-full transition-all ${i < 4
-                          ? "bg-emerald-500"
-                          : "bg-brand-600 shadow-xs"
-                          }`}
-                      />
-                      <p
-                        className={`text-[10px] text-center font-bold truncate ${i === 4 ? "text-brand-600 font-extrabold" : "text-slate-500"
-                          }`}
-                      >
-                        {step}
-                      </p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* Presupuesto */}
-              <div className="rounded-2xl bg-slate-50 p-4 border border-slate-200 flex items-center justify-between text-xs">
-                <div>
-                  <p className="text-[10px] text-slate-500 uppercase font-bold tracking-wider">Total Aprobado</p>
-                  <p className="font-black text-slate-900 text-base mt-0.5">$320.000 COP</p>
-                </div>
-                <span className="inline-flex items-center gap-1 rounded-lg bg-emerald-100 px-3 py-1.5 text-[11px] font-bold text-emerald-800 border border-emerald-200">
-                  <BadgeCheck suppressHydrationWarning className="h-3.5 w-3.5" />
-                  Autorizado por el Cliente
-                </span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* ── Pilares de Confianza ── */}
       <section id="por-que-nosotros" className="py-20 px-4 sm:px-8 lg:px-12 border-b border-slate-200/80 bg-white">
         <div className="max-w-[1440px] mx-auto space-y-12">
@@ -433,8 +284,8 @@ export default function LandingPage() {
               {
                 number: "02",
                 tag: "Transparencia",
-                title: "Fotos Reales por WhatsApp",
-                desc: "Ves la pieza dañada y el repuesto nuevo antes de que lo instalemos. Cero dudas.",
+                title: "Diagnóstico Claro y Honesto",
+                desc: "Te explicamos con precisión qué falla tiene tu vehículo y por qué requiere reparación. Cero dudas.",
               },
               {
                 number: "03",
@@ -592,7 +443,7 @@ export default function LandingPage() {
                 />
               </Link>
               <p className="text-[11px] text-slate-400 leading-relaxed max-w-sm">
-                Restauración automotriz y mecánica de precisión en Santa Marta. Garantía certificada por escrito, seguimiento fotográfico en vivo y transparencia total.
+                Restauración automotriz y mecánica de precisión en Santa Marta. Garantía certificada por escrito, repuestos de primera calidad y transparencia total.
               </p>
             </div>
 

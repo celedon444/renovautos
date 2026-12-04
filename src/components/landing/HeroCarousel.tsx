@@ -24,10 +24,10 @@ const SLIDES: Slide[] = [
   },
   {
     id: 2,
-    image: "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=1400&q=80",
-    badge: "Seguimiento en Vivo",
-    title: "Fotos y Avances en tu Celular",
-    subtitle: "Consulta el progreso de tu vehículo por WhatsApp en tiempo real sin contraseñas",
+    image: "https://images.unsplash.com/photo-1530046339160-ce3e530c7d2f?auto=format&fit=crop&w=1400&q=80",
+    badge: "Cero Sorpresas",
+    title: "Presupuesto Claro Antes de Trabajar",
+    subtitle: "Cotización detallada de repuestos y mano de obra antes de iniciar cualquier reparación",
     tag: "100% Transparente",
   },
   {

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { getWorkOrders } from "@/actions/workorders";
 import { formatCOP, formatDate, ORDER_STATUS_CONFIG } from "@/lib/utils";
-import { Plus, Car, User, ChevronRight, Camera, Wrench } from "lucide-react";
+import { Plus, Car, User, ChevronRight, Wrench } from "lucide-react";
 import type { WorkOrderStatus } from "@prisma/client";
 
 export const dynamic = "force-dynamic";
@@ -105,12 +105,6 @@ export default async function OrdenesPage({ searchParams }: Props) {
                         <User className="h-3 w-3 text-steel-500" />
                         <span>{order.vehicle.customer.name}</span>
                       </span>
-                      {order._count.photos > 0 && (
-                        <span className="flex items-center gap-1 text-brand-400 font-semibold">
-                          <Camera className="h-3 w-3" />
-                          <span>{order._count.photos} fotos</span>
-                        </span>
-                      )}
                     </div>
                   </div>
                 </div>

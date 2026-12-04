@@ -7,7 +7,7 @@ export const metadata: Metadata = {
     template: "%s | Renovautos",
   },
   description:
-    "Taller de restauración y mecánica automotriz en Santa Marta. Diagnóstico computarizado, mantenimiento preventivo, frenos, motor y seguimiento en vivo para clientes.",
+    "Taller de restauración y mecánica automotriz en Santa Marta. Diagnóstico computarizado, mantenimiento preventivo, frenos, suspensión y reparación de motor.",
   manifest: "/manifest.json",
   icons: {
     icon: "/brand/renovautos-favicon.png",

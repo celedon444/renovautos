@@ -1,7 +1,7 @@
 {
   "name": "Renovautos - Restauración Automotriz",
   "short_name": "Renovautos",
-  "description": "Sistema de gestión y seguimiento en vivo para Renovautos en Santa Marta, Colombia.",
+  "description": "Sistema de gestión y taller automotriz para Renovautos en Santa Marta, Colombia.",
   "start_url": "/admin",
   "display": "standalone",
   "background_color": "#0a0a0c",

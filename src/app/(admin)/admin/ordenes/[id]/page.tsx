@@ -3,20 +3,14 @@ import Link from "next/link";
 import { getWorkOrderDetail } from "@/actions/workorders";
 import OrderStatusStepper from "@/components/ordenes/OrderStatusStepper";
 import OrderItemsEditor from "@/components/ordenes/OrderItemsEditor";
-import PhotoUploader from "@/components/ordenes/PhotoUploader";
 import WhatsAppUpdateButton from "@/components/ordenes/WhatsAppUpdateButton";
 import PaymentPanel from "@/components/ordenes/PaymentPanel";
 import { formatCOP, formatDate, ORDER_STATUS_CONFIG } from "@/lib/utils";
 import {
-  Car,
-  User,
   Phone,
   Gauge,
   Fuel,
-  ExternalLink,
   ArrowLeft,
-  Wrench,
-  Clock,
 } from "lucide-react";
 
 export const dynamic = "force-dynamic";
@@ -30,7 +24,7 @@ export default async function OrderDetailPage({ params }: Props) {
   const order = await getWorkOrderDetail(id);
   if (!order) notFound();
 
-  const { vehicle, items, photos, payments } = order;
+  const { vehicle, items, payments } = order;
   const { customer } = vehicle;
   const cfg = ORDER_STATUS_CONFIG[order.status];
 
@@ -45,17 +39,6 @@ export default async function OrderDetailPage({ params }: Props) {
           <ArrowLeft className="h-4 w-4" />
           <span>Volver a Órdenes</span>
         </Link>
-
-        <div className="flex items-center gap-2">
-          <Link
-            href={`/estado/${order.publicToken}`}
-            target="_blank"
-            className="flex items-center gap-1.5 rounded-xl border border-surface-border bg-surface px-3 py-1.5 text-xs font-semibold text-brand-400 hover:border-brand-500/40 transition-colors"
-          >
-            <ExternalLink className="h-3.5 w-3.5" />
-            <span>Ver Portal Cliente</span>
-          </Link>
-        </div>
       </div>
 
       {/* Main Order Header Card */}
@@ -152,7 +135,7 @@ export default async function OrderDetailPage({ params }: Props) {
       {/* Control de Estado con 1 Toque */}
       <OrderStatusStepper orderId={order.id} currentStatus={order.status} />
 
-      {/* Botón WhatsApp de Actualización en Vivo */}
+      {/* Botón WhatsApp de Notificación */}
       <WhatsAppUpdateButton
         customerPhone={customer.phone}
         customerName={customer.name}
@@ -160,7 +143,6 @@ export default async function OrderDetailPage({ params }: Props) {
         orderNumber={order.orderNumber}
         status={order.status}
         totalAmount={order.totalAmount}
-        publicToken={order.publicToken}
       />
 
       {/* Editor de Presupuesto / Mano de Obra y Repuestos */}
@@ -173,9 +155,6 @@ export default async function OrderDetailPage({ params }: Props) {
         totalAmount={order.totalAmount}
         discount={order.discount}
       />
-
-      {/* Registro de Fotos de Evidencia */}
-      <PhotoUploader workOrderId={order.id} photos={photos} />
 
       {/* Panel de Pagos y Abonos */}
       <PaymentPanel
