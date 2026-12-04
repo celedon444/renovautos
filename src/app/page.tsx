@@ -408,17 +408,17 @@ export default function LandingPage() {
       {/* ── Footer ── */}
       <footer className="mt-auto border-t border-slate-800 bg-[#0f172a] py-14 px-4 sm:px-8 lg:px-12 text-xs text-slate-400">
         <div className="max-w-5xl mx-auto space-y-10">
-          {/* Fila Superior: 3 Columnas Centradas y Equilibradas */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-10 items-start">
+          {/* Fila Superior: 3 Columnas Centradas con Texto Alineado a la Izquierda */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-10 items-start md:justify-items-center">
             {/* Marca */}
-            <div className="flex flex-col items-center text-center space-y-4">
+            <div className="flex flex-col items-start text-left space-y-4">
               <Link href="/" className="inline-block py-1 transition-opacity hover:opacity-90">
                 <Image
                   src="/brand/logo-horizontal-dark.png"
                   alt="Renovautos — Restauración Automotriz"
                   width={200}
                   height={48}
-                  className="h-10 w-auto object-contain mx-auto"
+                  className="h-10 w-auto object-contain"
                 />
               </Link>
               <p className="text-[11px] text-slate-400 leading-relaxed max-w-xs">
@@ -427,7 +427,7 @@ export default function LandingPage() {
             </div>
 
             {/* Links */}
-            <div className="flex flex-col items-center text-center space-y-3.5">
+            <div className="flex flex-col items-start text-left space-y-3.5">
               <p className="font-bold text-white uppercase tracking-widest text-[11px]">Navegación</p>
               <div className="space-y-2.5 text-[11px]">
                 <a href="#servicios" className="block hover:text-white transition-colors">Servicios Especializados</a>
@@ -439,24 +439,24 @@ export default function LandingPage() {
             </div>
 
             {/* Contacto */}
-            <div className="flex flex-col items-center text-center space-y-3.5">
+            <div className="flex flex-col items-start text-left space-y-3.5">
               <p className="font-bold text-white uppercase tracking-widest text-[11px]">Contacto Directo</p>
               <div className="space-y-2.5 text-[11px]">
                 <a
                   href="https://wa.me/573025449422?text=Hola%20Renovautos,%20quiero%20hacer%20una%20consulta%20para%20mi%20vehículo"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-center gap-2 text-slate-300 hover:text-emerald-400 transition-colors font-medium"
+                  className="flex items-center justify-start gap-2 text-slate-300 hover:text-emerald-400 transition-colors font-medium"
                 >
                   <WhatsAppIcon className="h-3.5 w-3.5 fill-[#25D366] shrink-0" />
                   <span>+57 302 544 9422</span>
                 </a>
-                <div className="flex items-center justify-center gap-2">
+                <div className="flex items-center justify-start gap-2">
                   <Clock suppressHydrationWarning className="h-3.5 w-3.5 text-slate-300 shrink-0" />
                   <span>Lun – Dom: 8:00 AM – 6:00 PM</span>
                 </div>
               </div>
-              <div className="flex items-center justify-center gap-2.5 pt-1">
+              <div className="flex items-center justify-start gap-2.5 pt-1">
                 <Link
                   href="/agendar"
                   className="rounded-xl bg-brand-600 px-4 py-2 text-[11px] font-bold text-white hover:bg-brand-700 transition-colors shadow-sm"
