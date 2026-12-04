@@ -402,27 +402,6 @@ export default function LandingPage() {
           </div>
 
           <InteractiveMap />
-
-          {/* Botones debajo del mapa */}
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
-            <Link
-              href="/agendar"
-              className="flex items-center gap-2 rounded-2xl bg-brand-600 hover:bg-brand-700 px-8 py-4 text-sm font-bold text-white shadow-md shadow-brand-600/20 hover:scale-105 transition-all active:scale-95"
-            >
-              <Calendar suppressHydrationWarning className="h-4 w-4" />
-              <span>Agendar Turno en el Taller</span>
-            </Link>
-
-            <a
-              href="https://wa.me/573025449422?text=Hola%20Renovautos,%20quiero%20agendar%20una%20revisión%20en%20el%20taller"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-2 rounded-2xl border border-[#25D366]/60 bg-white hover:bg-[#25D366]/10 px-8 py-4 text-sm font-bold text-[#16a34a] hover:bg-[#25D366]/10 transition-all active:scale-95 shadow-xs"
-            >
-              <WhatsAppIcon className="h-4 w-4 fill-[#25D366]" />
-              <span>Escribir por WhatsApp</span>
-            </a>
-          </div>
         </div>
       </section>
 
