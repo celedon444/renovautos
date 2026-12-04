@@ -406,31 +406,32 @@ export default function LandingPage() {
       </section>
 
       {/* ── Footer ── */}
-      <footer className="mt-auto border-t border-slate-800 bg-[#0f172a] py-12 px-4 sm:px-8 lg:px-12 text-xs text-slate-400">
-        <div className="max-w-[1440px] mx-auto space-y-8">
-          {/* Fila Superior */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-8">
+      <footer className="mt-auto border-t border-slate-800 bg-[#0f172a] py-14 px-4 sm:px-8 lg:px-12 text-xs text-slate-400">
+        <div className="max-w-5xl mx-auto space-y-10">
+          {/* Fila Superior: 3 Columnas Centradas y Equilibradas */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-10 items-start">
             {/* Marca */}
-            <div className="space-y-4">
-              <Link href="/" className="inline-block py-1">
+            <div className="flex flex-col items-center text-center space-y-4">
+              <Link href="/" className="inline-block py-1 transition-opacity hover:opacity-90">
                 <Image
                   src="/brand/logo-horizontal-dark.png"
                   alt="Renovautos — Restauración Automotriz"
                   width={200}
                   height={48}
-                  className="h-9 w-auto object-contain"
+                  className="h-10 w-auto object-contain mx-auto"
                 />
               </Link>
-              <p className="text-[11px] text-slate-400 leading-relaxed max-w-sm">
+              <p className="text-[11px] text-slate-400 leading-relaxed max-w-xs">
                 Restauración automotriz y mecánica de precisión en Santa Marta. Garantía certificada por escrito, repuestos de primera calidad y transparencia total.
               </p>
             </div>
 
             {/* Links */}
-            <div className="space-y-3">
-              <p className="font-bold text-white uppercase tracking-wider text-[11px]">Navegación</p>
-              <div className="space-y-2 text-[11px]">
+            <div className="flex flex-col items-center text-center space-y-3.5">
+              <p className="font-bold text-white uppercase tracking-widest text-[11px]">Navegación</p>
+              <div className="space-y-2.5 text-[11px]">
                 <a href="#servicios" className="block hover:text-white transition-colors">Servicios Especializados</a>
+                <a href="#por-que-nosotros" className="block hover:text-white transition-colors">Nuestra Garantía</a>
                 <a href="#testimonios" className="block hover:text-white transition-colors">Opiniones de Clientes</a>
                 <a href="#faq" className="block hover:text-white transition-colors">Preguntas Frecuentes</a>
                 <a href="#ubicacion" className="block hover:text-white transition-colors">Ubicación y Mapa</a>
@@ -438,28 +439,33 @@ export default function LandingPage() {
             </div>
 
             {/* Contacto */}
-            <div className="space-y-3">
-              <p className="font-bold text-white uppercase tracking-wider text-[11px]">Contacto Directo</p>
-              <div className="space-y-2 text-[11px]">
-                <div className="flex items-center gap-2">
+            <div className="flex flex-col items-center text-center space-y-3.5">
+              <p className="font-bold text-white uppercase tracking-widest text-[11px]">Contacto Directo</p>
+              <div className="space-y-2.5 text-[11px]">
+                <a
+                  href="https://wa.me/573025449422?text=Hola%20Renovautos,%20quiero%20hacer%20una%20consulta%20para%20mi%20vehículo"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-center gap-2 text-slate-300 hover:text-emerald-400 transition-colors font-medium"
+                >
                   <WhatsAppIcon className="h-3.5 w-3.5 fill-[#25D366] shrink-0" />
                   <span>+57 302 544 9422</span>
-                </div>
-                <div className="flex items-center gap-2">
+                </a>
+                <div className="flex items-center justify-center gap-2">
                   <Clock suppressHydrationWarning className="h-3.5 w-3.5 text-slate-300 shrink-0" />
                   <span>Lun – Dom: 8:00 AM – 6:00 PM</span>
                 </div>
               </div>
-              <div className="flex gap-2 pt-1">
+              <div className="flex items-center justify-center gap-2.5 pt-1">
                 <Link
                   href="/agendar"
-                  className="rounded-xl bg-brand-600 px-3.5 py-2 text-[11px] font-bold text-white hover:bg-brand-700 transition-colors"
+                  className="rounded-xl bg-brand-600 px-4 py-2 text-[11px] font-bold text-white hover:bg-brand-700 transition-colors shadow-sm"
                 >
                   Agendar Cita
                 </Link>
                 <Link
                   href="/login"
-                  className="rounded-xl border border-slate-700 px-3.5 py-2 text-[11px] font-bold text-slate-300 hover:border-slate-500 hover:text-white transition-colors"
+                  className="rounded-xl border border-slate-700 px-4 py-2 text-[11px] font-bold text-slate-300 hover:border-slate-500 hover:text-white transition-colors"
                 >
                   Portal Admin
                 </Link>
@@ -468,9 +474,8 @@ export default function LandingPage() {
           </div>
 
           {/* Fila Inferior */}
-          <div className="border-t border-slate-800 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-[10px] text-slate-500">
+          <div className="border-t border-slate-800 pt-6 flex items-center justify-center text-center text-[11px] text-slate-500">
             <p>© 2026 Renovautos | Todos los derechos reservados.</p>
-            <p className="flex items-center gap-1.5"></p>
           </div>
         </div>
       </footer>
