@@ -70,12 +70,12 @@ export default function HeroCarousel() {
 
   return (
     <div
-      className="relative mx-auto w-full select-none group"
+      className="relative w-full h-[360px] sm:h-[400px] lg:h-full lg:absolute lg:inset-0 select-none group"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
     >
-      {/* Marco contenedor del Carrusel: Ampliado y Simétrico */}
-      <div className="relative overflow-hidden rounded-3xl border border-surface-border shadow-2xl bg-surface-elevated h-[400px] sm:h-[448px] lg:h-[496px] xl:h-[512px] w-full">
+      {/* Marco contenedor del Carrusel: Misma altura que la columna izquierda en escritorio */}
+      <div className="relative overflow-hidden rounded-3xl border border-surface-border shadow-2xl bg-surface-elevated h-full w-full">
         <div className="relative h-full w-full">
           {SLIDES.map((slide, idx) => (
             <div

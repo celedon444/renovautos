@@ -9,17 +9,12 @@ import InteractiveMap from "@/components/landing/InteractiveMap";
 import BrandsMarquee from "@/components/landing/BrandsMarquee";
 import WhatsAppIcon from "@/components/ui/WhatsAppIcon";
 import {
-  Wrench,
-  Car,
-  ShieldCheck,
-  CheckCircle2,
   Clock,
   Calendar,
   ChevronRight,
-  Gauge,
-  Award,
   Star,
   MapPin,
+  ExternalLink,
 } from "lucide-react";
 
 export const metadata = {
@@ -30,49 +25,43 @@ export const metadata = {
 
 const SERVICES = [
   {
-    icon: Wrench,
     title: "Mantenimiento Preventivo",
-    badge: "Esencial",
+    badge: "Preventivo",
     image: "https://images.unsplash.com/photo-1530046339160-ce3e530c7d2f?auto=format&fit=crop&w=800&q=80",
     desc: "Cambio de aceite según especificaciones del fabricante, sustitución de filtros y revisión multipunto de 25 elementos críticos.",
     features: ["Aceites sintéticos y semisintéticos", "Filtros certificados", "Revisión de niveles y fugas"],
   },
   {
-    icon: Gauge,
     title: "Diagnóstico Computarizado",
-    badge: "Tecnología",
+    badge: "Escáner",
     image: "https://images.unsplash.com/photo-1580273916550-e323be2ae537?auto=format&fit=crop&w=800&q=80",
     desc: "Escáner automotriz avanzado multimarca: Check Engine, ABS, Airbag, sensores de oxígeno y calibración electrónica.",
     features: ["Reporte digital de escaneo", "Pruebas de actuadores", "Detección rápida de fallas eléctricas"],
   },
   {
-    icon: ShieldCheck,
     title: "Frenos de Alta Seguridad",
-    badge: "Seguridad",
+    badge: "Frenado",
     image: "https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&fit=crop&w=800&q=80",
     desc: "Rectificación y cambio de discos, pastillas cerámicas, purga de líquido DOT 4/5.1 y calibración de freno de mano.",
     features: ["Pastillas cerámicas sin chirridos", "Líquido de alta ebullición", "Prueba de frenado en ruta"],
   },
   {
-    icon: Car,
     title: "Suspensión y Dirección",
-    badge: "Confort",
+    badge: "Estabilidad",
     image: "https://images.unsplash.com/photo-1625047509168-a7026f36de04?auto=format&fit=crop&w=800&q=80",
     desc: "Amortiguadores, tijeras, terminales, rótulas, rodamientos y alineación computarizada para un andar suave.",
     features: ["Prueba en fosa hidráulica", "Bujes y terminales reforzados", "Mayor estabilidad y confort"],
   },
   {
-    icon: Award,
     title: "Embrague y Transmisión",
-    badge: "Mecánica Mayor",
+    badge: "Tracción",
     image: "https://images.unsplash.com/photo-1617814076367-b759c7d7e738?auto=format&fit=crop&w=800&q=80",
     desc: "Cambio completo de kit de clutch, corrección de pedal duro o patinamiento, cambio de valvulina y sellado de fugas.",
     features: ["Repuestos originales", "Calibración de guaya o bombines", "Suavidad inmediata al pedal"],
   },
   {
-    icon: Wrench,
     title: "Reparación y Restauración de Motor",
-    badge: "Especialidad",
+    badge: "Ingeniería",
     image: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=800&q=80",
     desc: "Correa/cadena de tiempos, bomba de agua, empaquetaduras y erradicación total de fugas de aceite con torque exacto.",
     features: ["Torque exacto por manual de taller", "Garantía escrita en motor", "Pruebas de compresión"],
@@ -81,27 +70,27 @@ const SERVICES = [
 
 const TESTIMONIALS = [
   {
-    name: "Carlos Mario Restrepo",
-    vehicle: "Renault Duster 2020",
-    role: "Cliente Particular · Rodadero",
-    avatar: "CM",
-    text: "Lo mejor de Renovautos es la honestidad y atención directa. Me explicaron el diagnóstico del amortiguador con total claridad y me dieron el presupuesto antes de instalar nada. 100% transparente.",
+    name: "Hilary Isabel Parra Mattihut",
+    role: "Reseña verificada · Google Maps",
+    source: "Google Maps",
+    avatar: "HP",
+    text: "Muy buen servicio, excelente atención y trabajos de calidad. Súper recomendado, quedé muy satisfecha con el resultado",
     rating: 5,
   },
   {
-    name: "Dayana Morales",
-    vehicle: "Chevrolet Onix 2022",
-    role: "Conductora Diaria · Santa Marta Centro",
-    avatar: "DM",
-    text: "Tenía una falla eléctrica que dos talleres no resolvieron. En Renovautos le pusieron el escáner, me explicaron exactamente el sensor averiado y en la misma tarde me entregaron el carro perfecto.",
+    name: "Pablo García",
+    role: "Reseña verificada · Google Maps",
+    source: "Google Maps",
+    avatar: "PG",
+    text: "Muy buena atención",
     rating: 5,
   },
   {
-    name: "Andrés Felipe Giraldo",
-    vehicle: "Toyota Hilux 4x4",
-    role: "Vehículo de Trabajo y Turismo",
-    avatar: "AF",
-    text: "Viajo mucho hacia La Guajira y Minca, necesito frenos y suspensión impecables. Los repuestos con precio claro y la garantía por escrito me dan total tranquilidad.",
+    name: "Julio Gómez",
+    role: "Reseña verificada · Google Maps",
+    source: "Google Maps",
+    avatar: "JG",
+    text: "Excelente servicio",
     rating: 5,
   },
 ];
@@ -115,7 +104,7 @@ export default function LandingPage() {
 
       {/* ── Hero Section: Fondo Claro Suave, Equilibrado y Elegante ── */}
       <section id="inicio" className="relative overflow-hidden pt-8 lg:pt-12 pb-20 px-4 sm:px-8 lg:px-12 border-b border-slate-200/80 bg-gradient-to-b from-[#f8fafd] to-[#f4f6fa]">
-        <div className="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start relative z-10">
+        <div className="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch relative z-10">
           {/* Izquierda: Texto, CTAs y Buscador */}
           <div className="lg:col-span-6 space-y-6">
             <div className="space-y-4">
@@ -124,12 +113,11 @@ export default function LandingPage() {
               </span>
 
               <h1 className="text-3xl sm:text-5xl lg:text-[52px] font-black text-slate-900 tracking-tight leading-[1.1]">
-                Tu auto en manos de quien sabe
-                y responde con garantía
+                Devolvemos la potencia y seguridad a tu auto desde la primera visita
               </h1>
 
               <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-xl">
-                Diagnóstico computarizado, repuestos de calidad garantizada y presupuesto claro antes de iniciar cada trabajo. Sin secretos, sin sorpresas en la factura.
+                Especialistas en diagnóstico, mecánica y restauración. Cotización clara de mano de obra antes de iniciar cada trabajo, sin secretos ni sorpresas en la factura
               </p>
             </div>
 
@@ -158,7 +146,7 @@ export default function LandingPage() {
             {/* Mini Métricas */}
             <div className="grid grid-cols-3 gap-3.5 pt-1">
               {[
-                { val: "+1,500", label: "Autos restaurados" },
+                { val: "+5 años", label: "De experiencia" },
                 { val: "5 ★", label: "Calificación" },
                 { val: "30 días", label: "Garantía escrita" },
               ].map((m) => (
@@ -170,8 +158,8 @@ export default function LandingPage() {
             </div>
           </div>
 
-          {/* Derecha: Carrusel Fotográfico Interactivo Simétrico */}
-          <div className="lg:col-span-6 w-full flex items-start justify-center">
+          {/* Derecha: Carrusel Fotográfico con la misma altura exacta que la columna izquierda */}
+          <div className="lg:col-span-6 w-full relative">
             <HeroCarousel />
           </div>
         </div>
@@ -202,7 +190,6 @@ export default function LandingPage() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {SERVICES.map((s, idx) => {
-              const Icon = s.icon;
               return (
                 <div
                   key={idx}
@@ -221,9 +208,7 @@ export default function LandingPage() {
                     <span className="absolute top-3 left-3 rounded-full bg-white/95 backdrop-blur-md px-3 py-1 text-[10px] font-black uppercase tracking-wider text-slate-800 shadow-sm border border-slate-200">
                       {s.badge}
                     </span>
-                    <div className="absolute bottom-3 left-4 flex h-10 w-10 items-center justify-center rounded-xl bg-slate-900 text-white shadow-md">
-                      <Icon suppressHydrationWarning className="h-5 w-5" />
-                    </div>
+                    
                   </div>
 
                   {/* Contenido */}
@@ -238,7 +223,6 @@ export default function LandingPage() {
                     <ul className="space-y-2 pt-3 border-t border-slate-100 text-[11px] text-slate-700">
                       {s.features.map((feat, fIdx) => (
                         <li key={fIdx} className="flex items-center gap-2">
-                          <CheckCircle2 suppressHydrationWarning className="h-3.5 w-3.5 text-emerald-600 shrink-0" />
                           <span>{feat}</span>
                         </li>
                       ))}
@@ -246,7 +230,7 @@ export default function LandingPage() {
 
                     <Link
                       href="/agendar"
-                      className="w-full flex items-center justify-center gap-2 rounded-xl bg-slate-50 border border-slate-200 py-2.5 text-xs font-bold text-slate-800 transition-all hover:bg-brand-600 hover:text-white hover:border-brand-600 active:scale-95"
+                      className="w-full flex items-center justify-center gap-2 rounded-xl bg-brand-600 border border-brand-600 py-2.5 text-xs font-bold text-white shadow-sm shadow-brand-600/20 transition-all hover:bg-brand-700 hover:border-brand-700 active:scale-95"
                     >
                       <span>Cotizar este Servicio</span>
                       <ChevronRight suppressHydrationWarning className="h-3.5 w-3.5" />
@@ -332,7 +316,7 @@ export default function LandingPage() {
               Lo que dicen en Santa Marta
             </h2>
             <p className="text-xs sm:text-sm text-slate-600">
-              Reputación construida con honestidad, trato directo y cumplimiento en cada entrega.
+              Calificación 5.0 ★ en Google Maps · Reseñas reales de nuestros clientes en Santa Marta.
             </p>
           </div>
 
@@ -354,32 +338,46 @@ export default function LandingPage() {
                 </div>
 
                 <div className="pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
-                  <div className="flex items-center gap-2.5">
-                    <div className="flex h-9 w-9 items-center justify-center rounded-full bg-slate-100 text-slate-800 font-black text-xs border border-slate-200">
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-slate-100 text-slate-800 font-black text-xs border border-slate-200">
                       {t.avatar}
                     </div>
-                    <div>
-                      <p className="text-xs font-bold text-slate-900">{t.name}</p>
-                      <p className="text-[10px] text-slate-500">{t.role}</p>
+                    <div className="min-w-0">
+                      <p className="text-xs font-bold text-slate-900 truncate">{t.name}</p>
+                      <p className="text-[10px] text-slate-500 truncate">{t.role}</p>
                     </div>
                   </div>
-                  <span className="font-mono text-[10px] font-bold text-slate-700 bg-slate-100 border border-slate-200 px-2 py-0.5 rounded-md shrink-0">
-                    {t.vehicle}
+                  <span className="inline-flex items-center gap-1.5 text-[10px] font-bold text-slate-700 bg-slate-100 border border-slate-200 px-2.5 py-1 rounded-md shrink-0">
+                    <svg viewBox="0 0 24 24" className="h-3 w-3 shrink-0" aria-hidden="true">
+                      <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z" />
+                      <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z" />
+                      <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z" />
+                      <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z" />
+                    </svg>
+                    <span>{t.source}</span>
                   </span>
                 </div>
               </div>
             ))}
           </div>
 
-          {/* CTA Post-Testimonios */}
+          {/* CTA Post-Testimonios: Dejar Reseña en Google Maps */}
           <div className="text-center pt-4">
-            <Link
-              href="/agendar"
-              className="inline-flex items-center gap-2 rounded-2xl bg-brand-600 hover:bg-brand-700 px-8 py-4 text-sm font-black text-white shadow-lg shadow-brand-600/20 transition-all hover:scale-105 active:scale-95"
+            <a
+              href="https://g.page/r/CQlgchZbwaX-EBM/review"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2.5 rounded-2xl bg-white border border-slate-200 hover:border-slate-300 px-8 py-4 text-sm font-black text-slate-900 shadow-md hover:shadow-lg transition-all hover:scale-105 active:scale-95"
             >
-              <Calendar suppressHydrationWarning className="h-4 w-4" />
-              <span>Únete a Nuestros Clientes Satisfechos</span>
-            </Link>
+              <svg viewBox="0 0 24 24" className="h-5 w-5 shrink-0" aria-hidden="true">
+                <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z" />
+                <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z" />
+                <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z" />
+                <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z" />
+              </svg>
+              <span>Déjanos tu Reseña en Google Maps</span>
+              <ExternalLink suppressHydrationWarning className="h-4 w-4 text-slate-400" />
+            </a>
           </div>
         </div>
       </section>
@@ -423,7 +421,7 @@ export default function LandingPage() {
                 />
               </Link>
               <p className="text-[11px] text-slate-400 leading-relaxed max-w-xs">
-                Restauración automotriz y mecánica de precisión en Santa Marta. Garantía certificada por escrito, repuestos de primera calidad y transparencia total.
+                Servicio automotriz confiable y restauración especializada en Santa Marta. Diagnósticos precisos, cuidado experto, transparencia total y dedicación en cada intervención para cuidar la vida útil de tu vehículo.
               </p>
             </div>
 
