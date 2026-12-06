@@ -146,15 +146,15 @@ export default function LandingPage() {
             {/* Mini Métricas */}
             <div className="grid grid-cols-3 gap-3.5 pt-1">
               {[
-                { val: "+5 años", label: "De experiencia" },
-                { val: "5 ★", label: "Calificación" },
-                { val: "30 días", label: "Garantía escrita" },
+                { val: "100%", label: "Confiable y Seguro" },
+                { val: "+5 años", label: "De Experiencia" },
+                { val: "5 ★", label: "En Calificaciones" },
               ].map((m) => (
                 <div key={m.label} className="rounded-2xl border border-slate-200/80 bg-white p-3.5 text-center shadow-2xs">
                   <p className="text-base sm:text-xl font-black text-slate-900">{m.val}</p>
                   <p className="text-[10px] sm:text-xs text-slate-500 mt-0.5">{m.label}</p>
                 </div>
-              ))}
+              ))} 
             </div>
           </div>
 
@@ -181,10 +181,10 @@ export default function LandingPage() {
               Servicios Especializados
             </span>
             <h2 className="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight">
-              Mecánica Profesional con Repuestos de Primera
+              Mecánica especializada con atención personalizada
             </h2>
             <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-              Atención directa por el mecánico dueño. No aprendices, no intermediarios, no sorpresas.
+              Cada auto recibe la dedicación exclusiva de un técnico experto para asegurar soluciones reales y duraderas.
             </p>
           </div>
 
@@ -262,27 +262,27 @@ export default function LandingPage() {
             {[
               {
                 number: "01",
-                tag: "Garantía",
-                title: "Garantía Certificada",
-                desc: "30 días o 1.000 km en mano de obra. Si algo no queda al 100%, lo corregimos sin costo.",
+                tag: "EXPERIENCIA",
+                title: "Mano de Obra Calificada",
+                desc: "Trabajamos bajo estándares técnicos rigurosos en cada ajuste, asegurando un funcionamiento óptimo y seguro antes de entregarte las llaves.",
               },
               {
                 number: "02",
-                tag: "Transparencia",
+                tag: "HONESTIDAD",
                 title: "Diagnóstico Claro y Honesto",
-                desc: "Te explicamos con precisión qué falla tiene tu vehículo y por qué requiere reparación. Cero dudas.",
+                desc: "Te mostramos exactamente qué falla presenta tu vehículo y por qué requiere intervención, hablándote claro y sin tecnicismos confusos.",
               },
               {
                 number: "03",
-                tag: "Claridad",
-                title: "Presupuesto sin Sorpresas",
-                desc: "El precio que apruebas es el que pagas. Nada se hace sin tu visto bueno previo.",
+                tag: "COMPROMISO",
+                title: "Tiempos y Costos Claros",
+                desc: "Respetamos tu tiempo y tu bolsillo con cotizaciones transparentes de mano de obra y fechas de entrega definidas desde el primer día.",
               },
               {
                 number: "04",
-                tag: "Atención",
-                title: "Atención Dedicada",
-                desc: "Sin intermediarios. Kilmer Primiento interviene personalmente cada vehículo con repuestos de primer nivel.",
+                tag: "DEDICACIÓN",
+                title: "Atención Personalizada",
+                desc: "Sin intermediarios ni aprendices. Hablas directamente con el mecánico especialista que atiende tu vehículo de principio a fin.",
               },
             ].map((p, i) => (
               <div
@@ -396,8 +396,7 @@ export default function LandingPage() {
               Visítanos en Santa Marta
             </h2>
             <p className="text-xs sm:text-sm text-slate-600">
-              Ubicación de fácil acceso desde el Rodadero, Mamatoco, El Centro y vía Gaira.
-            </p>
+              Fácil acceso en el sur de la ciudad, a pocos minutos del Aeropuerto, Bello Horizonte y El Rodadero.            </p>
           </div>
 
           <InteractiveMap />

@@ -25,25 +25,19 @@ const FAQS: FAQItem[] = [
   {
     question: "¿Debo autorizar la cotización antes de que compren los repuestos?",
     answer:
-      "Totalmente. En Renovautos practicamos una política de Cero Sorpresas. Desglosamos mano de obra y repuestos en tu portal web. Ninguna pieza es adquirida ni montada sin tu previa aprobación por WhatsApp o en persona. Lo que autorizas es lo que pagas.",
+      "Totalmente. En Renovautos practicamos una política de cero sorpresas. Te explicamos el diagnóstico, te indicamos qué repuestos debes conseguir y te damos el valor exacto de nuestra mano de obra. Ningún procedimiento se realiza sin tu previa aprobación por WhatsApp o en persona.",
     badge: "Transparencia",
-  },
-  {
-    question: "¿Qué garantía tienen los trabajos realizados?",
-    answer:
-      "Todos nuestros trabajos de mano de obra cuentan con garantía certificada por escrito de 30 días o 1.000 kilómetros recorridos. Los repuestos nuevos cuentan con la garantía directa del fabricante o distribuidor oficial.",
-    badge: "Garantía",
   },
   {
     question: "¿Cuáles son los medios de pago aceptados?",
     answer:
-      "Aceptamos transferencias electrónicas por Nequi, Daviplata, Bancolombia, pagos en efectivo y transferencias interbancarias. Entregamos recibo y soporte detallado de cada servicio.",
+      "Aceptamos transferencias electrónicas por Nequi, Daviplata, Bancolombia, pagos en efectivo y transferencias interbancarias. Todos los valores de mano de obra se acuerdan previamente contigo antes de iniciar cualquier intervención en tu vehículo.",
     badge: "Pagos",
   },
   {
     question: "¿Atienden vehículos particulares, taxis y camionetas de turismo?",
     answer:
-      "Sí, atendemos todo tipo de vehículos livianos, camionetas 4x4, SUVs familiares, taxis y flotas de turismo que operan en las rutas de Santa Marta, El Rodadero, Minca y La Guajira.",
+      "Sí, brindamos servicio técnico multimarca para todo tipo de vehículos: particulares, camionetas, taxis y utilitarios. Adaptamos el diagnóstico y el mantenimiento según las especificaciones de cada fabricante.",
     badge: "Cobertura",
   },
 ];
